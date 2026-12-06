@@ -97,8 +97,8 @@ public static class TestCaseUITestContextExtensions
 
     public static async Task TestBaseThemeSiteSettingsAsync(
         this UITestContext context,
-        Func<Task> selectFromMediaLibraryAsync = null,
-        By byIcon = null)
+        Func<Task>? selectFromMediaLibraryAsync = null,
+        By? byIcon = null)
     {
         await context.GoToAsync<BaseThemeCoreAdminController>(controller => controller.Index());
         await context.SetCheckboxValueAsync(By.Id("HideMenu"));

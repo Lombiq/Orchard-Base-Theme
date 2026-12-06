@@ -37,10 +37,10 @@ public class ZoneDescriptor
 
     public ZoneDescriptor(
         string zoneName,
-        string elementName = null,
+        string? elementName = null,
         bool wrapBody = false,
-        LocalizedHtmlString ariaLabel = null,
-        IReadOnlyDictionary<string, string> attributes = null)
+        LocalizedHtmlString? ariaLabel = null,
+        IReadOnlyDictionary<string, string>? attributes = null)
     {
         ZoneName = zoneName;
         ElementName = elementName;
@@ -165,7 +165,7 @@ public class ZoneDescriptor
 
     internal static Task<IHtmlContent> RenderZonesAsync(
         IServiceProvider serviceProvider,
-        IEnumerable<ZoneDescriptor> zoneDescriptors = null)
+        IEnumerable<ZoneDescriptor>? zoneDescriptors = null)
     {
         zoneDescriptors ??= GetDefaultZoneDescriptors(
             serviceProvider.GetRequiredService<IHtmlLocalizer<ZoneDescriptor>>());
