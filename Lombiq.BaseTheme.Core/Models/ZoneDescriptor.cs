@@ -27,13 +27,13 @@ public class ZoneDescriptor
         [TagNames.Aside, TagNames.Footer, TagNames.Form, TagNames.Header, TagNames.Main, TagNames.Nav, TagNames.Section];
 
     public string ZoneName { get; set; }
-    public string ElementName { get; set; }
+    public string? ElementName { get; set; }
     public bool WrapBody { get; set; }
-    public LocalizedHtmlString AriaLabel { get; set; }
+    public LocalizedHtmlString? AriaLabel { get; set; }
     public IDictionary<string, string> Attributes { get; private set; }
 
-    public IEnumerable<ZoneDescriptor> ChildrenBefore { get; set; }
-    public IEnumerable<ZoneDescriptor> ChildrenAfter { get; set; }
+    public IEnumerable<ZoneDescriptor>? ChildrenBefore { get; set; }
+    public IEnumerable<ZoneDescriptor>? ChildrenAfter { get; set; }
 
     public ZoneDescriptor(
         string zoneName,
@@ -56,7 +56,7 @@ public class ZoneDescriptor
         string parent) =>
         DisplayZoneAsync(page.Context.RequestServices, parent);
 
-    public async Task<IHtmlContent> DisplayZoneAsync(IServiceProvider serviceProvider, string parent)
+    public async Task<IHtmlContent> DisplayZoneAsync(IServiceProvider serviceProvider, string? parent)
     {
         if (serviceProvider.GetService<ILayoutAccessor>() is not { } layourAccessor ||
             await layourAccessor.GetLayoutAsync() is not { } zoneHolding ||
@@ -112,9 +112,9 @@ public class ZoneDescriptor
                 .AppendHtml($"</{elementName}>");
         }
 
-        attributesFlattened += GetAriaLabelAttribute(ElementName);
+        attributesFlattened += GetAriaLabelAttribute(ElementName!);
 
-        Task<IHtmlContent> ConcatenateChildrenAsync(IEnumerable<ZoneDescriptor> zoneDescriptors, string parent) =>
+        Task<IHtmlContent> ConcatenateChildrenAsync(IEnumerable<ZoneDescriptor>? zoneDescriptors, string? parent) =>
             zoneDescriptors == null
                 ? Task.FromResult<IHtmlContent>(new HtmlString(string.Empty))
                 : ConcatenateInnerAsync(serviceProvider, zoneDescriptors, ZoneName, parent);
@@ -146,8 +146,8 @@ public class ZoneDescriptor
     private static async Task<IHtmlContent> ConcatenateInnerAsync(
         IServiceProvider serviceProvider,
         IEnumerable<ZoneDescriptor> zoneDescriptors,
-        string zoneName,
-        string parent)
+        string? zoneName,
+        string? parent)
     {
         var builder = new HtmlContentBuilder();
 
