@@ -64,7 +64,10 @@ public class DisplayZonesLiquidParserTag : ILiquidParserTag, ILiquidFilter
 
     private static IList<ZoneDescriptor> ParseJson(StringValue stringValue)
     {
-        if (!JsonHelpers.TryParse(stringValue.ToStringValue(), out var json)) return [];
+        if (!JsonHelpers.TryParse(stringValue.ToStringValue(), out var json) || json is null)
+        {
+            return [];
+        }
 
         if (json is JsonArray)
         {
