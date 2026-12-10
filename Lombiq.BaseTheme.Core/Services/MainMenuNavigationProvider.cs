@@ -105,7 +105,7 @@ public class MainMenuNavigationProvider : MainMenuNavigationProviderBase
         }
     }
 
-    private static void AddContentItem(NavigationBuilder builder, IUrlHelper urlHelper, ContentItem contentItem, LocalizedString text)
+    private static void AddContentItem(NavigationBuilder builder, IUrlHelper urlHelper, ContentItem contentItem, LocalizedString? text)
     {
         if (string.IsNullOrEmpty(text?.Value)) text = GetTitle(contentItem);
 
