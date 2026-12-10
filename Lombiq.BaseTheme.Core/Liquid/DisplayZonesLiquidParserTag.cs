@@ -30,7 +30,7 @@ public class DisplayZonesLiquidParserTag : ILiquidParserTag, ILiquidFilter
         return Completion.Normal;
     }
 
-    public async ValueTask<FluidValue> ProcessAsync(FluidValue input, FilterArguments arguments, LiquidTemplateContext context)
+    public async ValueTask<FluidValue> ProcessAsync(FluidValue input, FilterArguments arguments, LiquidTemplateContext? context)
     {
         if (context?.Services?.GetService<IHtmlLocalizer<ZoneDescriptor>>() is not { } localizer)
         {
