@@ -25,9 +25,7 @@ public static class TestCaseUITestContextExtensions
 
     public static void TestZoneInsertion(this UITestContext context)
     {
-        context.Get(By.ClassName("zoneInsertionExample_header"))
-            .Text
-            .Trim()
+        context.GetText(By.ClassName("zoneInsertionExample_header"))
             .ShouldBe("Here you can easily inject shapes into the zones, kind of like always enabled widgets.");
 
         context.GetAllWhenOneExists(By.ClassName("zoneInsertionExample_footer"))
@@ -59,8 +57,8 @@ public static class TestCaseUITestContextExtensions
 
     public static void TestBlogRecipeMenuItemsAddedToMainMenu(this UITestContext context)
     {
-        context.Get(By.CssSelector(".menuWidget__content .nav-link[href='/']")).Text.Trim().ShouldBe("Home");
-        context.Get(By.CssSelector(".menuWidget__content .nav-link[href='/about']")).Text.Trim().ShouldBe("About");
+        context.GetText(By.CssSelector(".menuWidget__content .nav-link[href='/']")).Trim().ShouldBe("Home");
+        context.GetText(By.CssSelector(".menuWidget__content .nav-link[href='/about']")).Trim().ShouldBe("About");
     }
 
     public static async Task TestAddingMenuItemToBlogMainMenuAsync(this UITestContext context)
@@ -89,9 +87,7 @@ public static class TestCaseUITestContextExtensions
 
         await context.GoToHomePageAsync();
         context
-            .Get(By.XPath("id('navigation')//li[contains(@class, 'menuWidget__topLevel')]/a[@href='/blog/post-1']"))
-            .Text
-            .Trim()
+            .GetText(By.XPath("id('navigation')//li[contains(@class, 'menuWidget__topLevel')]/a[@href='/blog/post-1']"))
             .ShouldBe("My Content");
     }
 
