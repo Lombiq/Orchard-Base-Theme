@@ -40,7 +40,7 @@ public static class TestCaseUITestContextExtensions
         await context.ClickMainMenuPathAsync("Account", "Admin");
         context.SwitchToLastWindow();
         await context.DoWithRetriesOrFailAsync(() =>
-            Task.FromResult(new Uri(context.Driver.Url).AbsolutePath == "/Admin"));
+            Task.FromResult(context.GetCurrentUri().AbsolutePath == "/Admin"));
         context.SwitchToFirstWindow();
 
         await context.ClickMainMenuPathAsync("Account", "Log Out");
