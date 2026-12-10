@@ -42,7 +42,7 @@ public sealed class MainMenuWidgetFilter : WidgetFilterBase<MenuWidgetViewModel>
         _siteService = siteService;
     }
 
-    protected override async Task<MenuWidgetViewModel> GetViewModelAsync()
+    protected override async Task<MenuWidgetViewModel?> GetViewModelAsync()
     {
         if (_hca.HttpContext is not { } httpContext ||
             await _siteService.GetSettingsAsync<BaseThemeSettings>() is { HideMenu: true })
