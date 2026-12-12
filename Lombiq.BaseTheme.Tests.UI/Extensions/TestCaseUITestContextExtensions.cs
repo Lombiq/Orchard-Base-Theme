@@ -85,7 +85,7 @@ public static class TestCaseUITestContextExtensions
 
         await context.ClickPublishUntilNavigationHasOccurredAsync();
         await context.ClickPublishAsync();
-        context.ShouldBeSuccess();
+        context.ShouldHaveNoValidationErrors();
 
         await context.GoToHomePageAsync();
         context
