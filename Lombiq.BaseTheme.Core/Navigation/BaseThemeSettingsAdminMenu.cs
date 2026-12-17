@@ -16,11 +16,15 @@ public class BaseThemeSettingsAdminMenu : AdminMenuNavigationProviderBase
     {
     }
 
-    protected override void Build(NavigationBuilder builder) =>
+    protected override void Build(NavigationBuilder builder)
+    {
+        if (_hca.HttpContext is not { } context) return;
+
         builder.Add(T["Settings"], settings => settings
             .Add(T["Base Theme"], T["Base Theme"], baseTheme => baseTheme
-                .ActionTask<AdminController>(_hca.HttpContext, controller => controller.Index())
+                .ActionTask<AdminController>(context, controller => controller.Index())
                 .Permission(BaseThemeSettingsPermissions.ManageBaseThemeSettings)
                 .LocalNav()
             ));
+    }
 }
