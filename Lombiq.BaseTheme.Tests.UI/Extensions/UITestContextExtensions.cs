@@ -8,7 +8,7 @@ namespace Lombiq.BaseTheme.Tests.UI.Extensions;
 
 public static class UITestContextExtensions
 {
-    public static Task ClickMainMenuPathAsync(this UITestContext context, string topMenuLabel, string subMenuLabel = null)
+    public static Task ClickMainMenuPathAsync(this UITestContext context, string topMenuLabel, string? subMenuLabel = null)
     {
         var byFirst = By.XPath(
             "//div[contains(@class, \"menuWidget__content\")]/ul/li/a" +

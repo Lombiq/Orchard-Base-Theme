@@ -30,7 +30,7 @@ public class DisplayZonesLiquidParserTag : ILiquidParserTag, ILiquidFilter
         return Completion.Normal;
     }
 
-    public async ValueTask<FluidValue> ProcessAsync(FluidValue input, FilterArguments arguments, LiquidTemplateContext context)
+    public async ValueTask<FluidValue> ProcessAsync(FluidValue input, FilterArguments arguments, LiquidTemplateContext? context)
     {
         if (context?.Services?.GetService<IHtmlLocalizer<ZoneDescriptor>>() is not { } localizer)
         {
@@ -64,7 +64,10 @@ public class DisplayZonesLiquidParserTag : ILiquidParserTag, ILiquidFilter
 
     private static IList<ZoneDescriptor> ParseJson(StringValue stringValue)
     {
-        if (!JsonHelpers.TryParse(stringValue.ToStringValue(), out var json)) return [];
+        if (!JsonHelpers.TryParse(stringValue.ToStringValue(), out var json) || json is null)
+        {
+            return [];
+        }
 
         if (json is JsonArray)
         {

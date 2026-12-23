@@ -35,9 +35,10 @@ public static class CssClassHolderExtensions
     /// <summary>
     /// Returns the string you can insert into the zone's template.
     /// </summary>
-    public static string ConcatenateZoneClasses(this ICssClassHolder holder, string zoneName, params string[] additionalClasses) =>
+    public static string ConcatenateZoneClasses(this ICssClassHolder holder, string zoneName, params string?[] additionalClasses) =>
         holder[zoneName]
             .Concat(additionalClasses)
             .WhereNot(string.IsNullOrEmpty)
+            .Cast<string>()
             .Join();
 }

@@ -14,12 +14,12 @@ namespace Lombiq.BaseTheme.Core.Attributes;
 [SuppressMessage("Performance", "CA1813:Avoid unsealed attributes", Justification = "Needed to support Sass and CSS base themes.")]
 public class DerivedThemeAttribute : ThemeAttribute
 {
-    public string LinksJson { get; set; }
-    public string Favicon { get; set; }
+    public string? LinksJson { get; set; }
+    public string? Favicon { get; set; }
 
     public IEnumerable<LinkEntry> Links => LinksJson == null
         ? []
-        : JsonSerializer.Deserialize<IEnumerable<LinkEntry>>(LinksJson);
+        : JsonSerializer.Deserialize<IEnumerable<LinkEntry>>(LinksJson) ?? [];
 
     // The default value is hard coded, because we moved this attribute to the "Core" project so it can be reused by
     // Lombiq.BaseTheme.Native, but that also means the constant for "Lombiq.BaseTheme" is not available (and it
