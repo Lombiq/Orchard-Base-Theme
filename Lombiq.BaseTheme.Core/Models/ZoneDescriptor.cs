@@ -191,7 +191,7 @@ public class ZoneDescriptor
             ChildrenBefore = [new(Banner, elementName: TagNames.Section)],
             ChildrenAfter =
             [
-                new(ZoneNames.Navigation, elementName: TagNames.Nav, ariaLabel: T["Main"])
+                new(ZoneNames.Navigation, elementName: TagNames.Nav, ariaLabel: T["Main"]),
             ],
         },
         new(BeforeMain, elementName: TagNames.Section, ariaLabel: T["Before Main"]),
@@ -202,15 +202,15 @@ public class ZoneDescriptor
             [
                 new(AsideFirst, elementName: TagNames.Aside, ariaLabel: T["Aside First"]),
                 new(Messages, elementName: TagNames.Section),
-                new(BeforeContent, elementName: TagNames.Section, ariaLabel: T["Before Content"])
+                new(BeforeContent, elementName: TagNames.Section, ariaLabel: T["Before Content"]),
             ],
             ChildrenAfter =
             [
                 new(AfterContent, elementName: TagNames.Section, ariaLabel: T["After Content"]),
-                new(AsideSecond, elementName: TagNames.Aside, ariaLabel: T["Aside Second"])
+                new(AsideSecond, elementName: TagNames.Aside, ariaLabel: T["Aside Second"]),
             ],
         },
         new(AfterMain, elementName: TagNames.Section, ariaLabel: T["After Main"]),
-        new(Footer, elementName: TagNames.Footer, ariaLabel: T["Site"])
+        new(Footer, elementName: TagNames.Footer, ariaLabel: T["Site"]),
     ];
 }
